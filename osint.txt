@@ -1,0 +1,446 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    APPLICATION OSINT - PLAN DE DÉVELOPPEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+DESCRIPTION DU PROJET:
+Créer une application d'Open Source Intelligence (OSINT) avec une interface graphique 
+permettant de rechercher des informations complètes sur une personne.
+
+═══════════════════════════════════════════════════════════════════════════════
+FONCTIONNALITÉS PRINCIPALES:
+═══���═══════════════════════════════════════════════════════════════════════════
+
+1. INTERFACE GRAPHIQUE (GUI)
+   - Menu de navigation dans un lobby
+   - Bouton "OSINT" pour accéder aux recherches
+   - Formulaire de saisie pour les données
+   - Affichage des résultats en temps réel
+
+2. FORMULAIRE DE RECHERCHE
+   Champs d'entrée:
+   ✓ Nom
+   ✓ Prénom
+   ✓ Email
+   ✓ Numéro de téléphone
+   ✓ Nom d'utilisateur (réseaux sociaux)
+   ✓ Adresse (optionnel)
+   ✓ Date de naissance (optionnel)
+
+3. SOURCES DE DONNÉES À INTÉGRER
+   - Recherche Google
+   - LinkedIn
+   - Facebook
+   - Twitter/X
+   - Instagram
+   - GitHub
+   - Bases de données publiques
+   - WHOIS (pour les domaines)
+   - Reverse image search
+   - Rippository
+   - Pipl
+   - TrueCaller
+   - Shodan (IoT)
+
+4. RÉSULTATS AFFICHÉS
+   - Profils trouvés
+   - Localisation
+   - Antécédents professionnels
+   - Réseaux sociaux liés
+   - Adresses email associées
+   - Numéros de téléphone
+   - Comptes en ligne
+   - Photographies/images
+   - Historique en ligne
+
+═══════════════════════════════════════════════════════════════════════════════
+ARCHITECTURE TECHNIQUE RECOMMANDÉE:
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Python + PyQt/Tkinter (Plus simple)
+────────────────────────────────────────
+- Langage: Python 3.9+
+- GUI: PyQt5 ou Tkinter
+- Web Scraping: Selenium, BeautifulSoup, Requests
+- APIs: Utilisation d'APIs publiques
+
+Avantages:
+  ✓ Facile à développer et maintenir
+  ✓ Multi-plateforme (Windows, Mac, Linux)
+  ✓ Librairies OSINT bien documentées
+  ✓ Moins de dépendances
+
+OPTION 2: Electron + Node.js (Moderne)
+────────────────────────────────────────
+- Frontend: React/Vue.js
+- Backend: Node.js/Express
+- Base de données: MongoDB ou PostgreSQL
+- APIs: Node-based OSINT libraries
+
+Avantages:
+  ✓ Interface moderne et réactive
+  ✓ Compatible bureaux et web
+  ✓ Meilleure performance
+  ✗ Plus lourd à maintenir
+
+OPTION 3: Python + Qt (Recommandée)
+────────────────────────────────────────
+- Langage: Python 3.10+
+- GUI Framework: PyQt6
+- Scraping: Selenium + BeautifulSoup
+- Async: asyncio pour les recherches parallèles
+- BD: SQLite pour les caches
+
+═══════════════════════════════════════════════════════════════════════════════
+STRUCTURE DU PROJET (Python + PyQt6):
+═══════════════════════════════════════════════════════════════════════════════
+
+osint-app/
+├── main.py                      # Point d'entrée de l'application
+├── requirements.txt             # Dépendances Python
+├── config.py                    # Configuration et constantes
+├── ui/
+│   ├── __init__.py
+│   ├── main_window.py          # Fenêtre principale + lobby
+│   ├── osint_search_window.py  # Interface de recherche OSINT
+│   ├── results_window.py       # Affichage des résultats
+│   └── styles.py               # Feuilles de style (CSS-like)
+├── engine/
+│   ├── __init__.py
+│   ├── search_engine.py        # Moteur de recherche principal
+│   ├── google_search.py        # Intégration Google
+│   ├── social_media.py         # Facebook, Twitter, Instagram
+│   ├── linkedin_scraper.py     # LinkedIn
+│   ├── github_finder.py        # Recherche GitHub
+│   ├── phone_reverse.py        # Reverse lookup téléphone
+│   ├── email_finder.py         # Recherche email
+│   ├── image_search.py         # Recherche d'images inverses
+│   └── whois_lookup.py         # WHOIS pour domaines
+├── utils/
+│   ├── __init__.py
+│   ├── validators.py           # Validation des entrées
+│   ├── parsers.py              # Parser HTML/JSON
+│   ├── cache.py                # Système de cache
+│   └── logger.py               # Logging
+├── data/
+│   ├── cache.db                # Base de données SQLite
+│   └── templates/              # Templates HTML
+└── tests/
+    └── test_engines.py         # Tests unitaires
+
+═══════════════════════════════════════════════════════════════════════════════
+DÉPENDANCES PYTHON ESSENTIELLES:
+═══════════════════════════════════════════════════════════════════════════════
+
+# Interface GUI
+PyQt6==6.6.1
+PyQt6-sip==13.6.0
+
+# Web Scraping & APIs
+requests==2.31.0
+beautifulsoup4==4.12.2
+selenium==4.14.0
+lxml==4.9.3
+
+# Recherche & Parsing
+google-search-results==2.4.2
+google==3.0.0
+python-dotenv==1.0.0
+
+# Réseaux sociaux
+facebook-sdk==3.0.0
+tweepy==4.14.0
+instagrapi==2.0.0
+linkedin-api==2.0.0
+
+# Outils OSINT spécialisés
+phonenumbers==8.13.0
+email-validator==2.1.0
+pyshorteners==1.0.1
+
+# Base de données & Cache
+sqlalchemy==2.0.23
+sqlite3 (intégré)
+
+# Utilitaires
+python-whois==0.9.3
+pillow==10.0.0
+aiohttp==3.9.1
+asyncio-contextmanager==1.0.0
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPES DE DÉVELOPPEMENT:
+════════════���══════════════════════════════════════════════════════════════════
+
+PHASE 1: FONDATIONS (Semaine 1)
+───────────────────────────────
+[✓] Créer la structure du projet
+[✓] Installer les dépendances
+[✓] Créer la fenêtre principale avec lobby
+[✓] Implémenter le formulaire de recherche basique
+[✓] Créer le système de logging
+
+PHASE 2: RECHERCHE BASIQUE (Semaine 2)
+───────────────────────────────────────
+[✓] Intégrer Google Search
+[✓] Ajouter la recherche par email
+[✓] Créer un système de cache SQLite
+[✓] Implémenter l'affichage basique des résultats
+[✓] Ajouter la validation des entrées
+
+PHASE 3: RÉSEAUX SOCIAUX (Semaine 3)
+────────────────────────────────────
+[✓] Intégrer recherche Facebook
+[✓] Intégrer recherche Twitter/X
+[✓] Intégrer recherche Instagram
+[✓] Ajouter recherche LinkedIn
+[✓] Créer un système de profils unifiés
+
+PHASE 4: OUTILS SPÉCIALISÉS (Semaine 4)
+───────────────────────────────────────
+[✓] Reverse phone lookup
+[✓] WHOIS lookup pour domaines
+[✓] Reverse image search
+[✓] Recherche GitHub
+[✓] Agrégation des données
+
+PHASE 5: OPTIMISATION & UI (Semaine 5)
+──────────────────────────────────────
+[✓] Interface utilisateur avancée
+[✓] Recherches parallèles asynchrones
+[✓] Export de rapports (PDF, Excel)
+[✓] Historique des recherches
+[✓] Thème sombre/clair
+
+═══════════════════════════════════════════════════════════════════════════════
+EXEMPLE DE CODE INITIAL (main.py):
+═══════════════════════════════════════════════════════════════════════════════
+
+```python
+import sys
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
+                             QPushButton, QLabel, QStackedWidget)
+from PyQt6.QtGui import QFont, QIcon
+from PyQt6.QtCore import Qt
+from ui.main_window import LobbyWindow
+from ui.osint_search_window import OSINTWindow
+
+class Application(QApplication):
+    def __init__(self, argv):
+        super().__init__(argv)
+        self.init_ui()
+    
+    def init_ui(self):
+        self.main_window = MainWindow()
+        self.main_window.show()
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("OSINT Application")
+        self.setGeometry(100, 100, 1200, 800)
+        
+        self.stacked_widget = QStackedWidget()
+        self.setCentralWidget(self.stacked_widget)
+        
+        self.lobby = LobbyWindow(self)
+        self.osint_window = OSINTWindow(self)
+        
+        self.stacked_widget.addWidget(self.lobby)
+        self.stacked_widget.addWidget(self.osint_window)
+        
+        self.stacked_widget.setCurrentWidget(self.lobby)
+    
+    def show_osint(self):
+        self.stacked_widget.setCurrentWidget(self.osint_window)
+    
+    def show_lobby(self):
+        self.stacked_widget.setCurrentWidget(self.lobby)
+
+if __name__ == '__main__':
+    app = Application(sys.argv)
+    sys.exit(app.exec())
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+EXEMPLE INTERFACE LOBBY:
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│                                             │
+│          🔍 OSINT APPLICATION 🔍             │
+│                                             │
+│     Open Source Intelligence Tool          │
+│                                             │
+│     ┌────────────────────────────────┐      │
+│     │  🔎 OSINT SEARCH              │      │ ← Clic pour accéder
+│     │     (Rechercher les infos)     │      │
+│     └────────────────────────────────┘      │
+│                                             │
+│     ┌────────────────────────────────┐      │
+│     │  📊 HISTORIQUE DES RECHERCHES  │      │
+│     └────────────────────────────────┘      │
+│                                             │
+│     ┌────────────────────────────────┐      │
+│     │  ⚙️  PARAMÈTRES                │      │
+│     └────────────────────────────────┘      │
+│                                             │
+│     ┌────────────────────────────────┐      │
+│     │  ❌ QUITTER                    │      │
+│     └────────────────────────────────┘      │
+│                                             │
+└─────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+EXEMPLE INTERFACE DE RECHERCHE:
+═════════════════���═════════════════════════════════════════════════════════════
+
+┌──────────────────────────────────────────────────────────┐
+│  RECHERCHE OSINT                              [← Retour] │
+├──────────────────────────────────────────────────────────┤
+│                                                          │
+│  📝 INFORMATIONS PERSONNELLES                            │
+│  ┌─────────────────────────────────────┐                │
+│  │ Nom: [________________]              │                │
+│  │ Prénom: [________________]           │                │
+│  │ Email: [________________]            │                │
+│  │ Téléphone: [________________]        │                │
+│  │ Username: [________________]         │                │
+│  │ Adresse (optionnel): [_________]     │                │
+│  │ Date de naissance: [________]        │                │
+│  └─────────────────────────────────────┘                │
+│                                                          │
+│  ┌──────────────────────┐  ┌──────────────────────┐     │
+│  │  🔍 RECHERCHER       │  │  🔄 RÉINITIALISER    │     │
+│  └──────────────────────┘  └──────────────────────┘     │
+│                                                          │
+│  ⏳ État: En attente...                                  │
+│  ┌──────────────────────────────────────┐               │
+│  │ Progression: [████████░░░░░░░░░░░░] │               │
+│  └──────────────────────────────────────┘               │
+│                                                          │
+└─────────────────────────────────────��────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+EXEMPLE DE RÉSULTATS AFFICHÉS:
+═══════════════════════════════════════════════════════════════════════════════
+
+┌────────────────────────────────────────────────────────────────────┐
+│ RÉSULTATS DE LA RECHERCHE: John Doe                               │
+├────────────────────────────────────────────────────────────────────┤
+│                                                                    │
+│ 👤 PROFIL PRINCIPAL                                                │
+│ ├─ Nom: John Doe                                                   │
+│ ├─ Âge estimé: 28 ans                                              │
+│ ├─ Localisation: Paris, France                                     │
+│ └─ Email principal: john.doe@email.com                             │
+│                                                                    │
+│ 💼 PROFESSIONNEL                                                   │
+│ ├─ LinkedIn: linkedin.com/in/johndoe                               │
+│ ├─ Entreprise: Tech Company Inc                                    │
+│ ├─ Poste: Software Developer                                       │
+│ └─ Années d'expérience: 5 ans                                       │
+│                                                                    │
+│ 📱 RÉSEAUX SOCIAUX                                                │
+│ ├─ Twitter: @johndoe                                               │
+│ ├─ Facebook: facebook.com/johndoe                                  │
+│ ├─ Instagram: @johndoe_official                                    │
+│ └─ GitHub: github.com/johndoe                                      │
+│                                                                    │
+│ 📞 CONTACTS                                                       │
+│ ├─ Téléphone: +33 6 12 34 56 78                                    │
+│ ├─ Emails trouvés: 3 adresses                                       │
+│ └─ Adresses: 2 trouvées                                             │
+│                                                                    │
+│ 📍 LOCALISATION                                                    │
+│ ├─ IP: 192.168.1.1                                                 │
+│ ├─ GPS: 48.8566° N, 2.3522° E                                      │
+│ └─ Région: Île-de-France                                           │
+│                                                                    │
+│ 🏢 DOMAINES                                                        │
+│ ├─ johndoe.fr                                                       │
+│ └─ johndoe.com                                                      │
+│                                                                    │
+│ 🖼️  IMAGES TROUVÉES: 12 résultats                                  │
+│                                                                    │
+│ 📥 [EXPORTER PDF]  📋 [COPIER]  🔄 [NOUVELLE RECHERCHE]            │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+POINTS IMPORTANTS À RESPECTER:
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  CONSIDÉRATIONS LÉGALES & ÉTHIQUES:
+   1. Respecter les lois de chaque pays sur la vie privée (RGPD, etc.)
+   2. Utiliser uniquement des données publiques et légalement accessibles
+   3. Ne pas utiliser pour du harcèlement ou du doxxing
+   4. Inclure des avertissements légaux dans l'application
+   5. Respecter les conditions d'utilisation de chaque plateforme
+   6. Ne pas faire de brute force sur les serveurs
+   7. Implémenter des délais entre les requêtes (rate limiting)
+   8. Documenter les sources de chaque information
+   9. Inclure une clause de disclaimer
+  10. Garder un log des recherches effectuées
+
+🔐 SÉCURITÉ:
+   - Ne pas stocker les données sensibles en clair
+   - Chiffrer les résultats de recherche en cache
+   - Implémenter une authentification utilisateur
+   - Utiliser des proxies pour les recherches (optionnel mais recommandé)
+   - Valider toutes les entrées utilisateur
+   - Nettoyer les données pour éviter les injections
+
+🎯 OPTIMISATIONS POSSIBLES:
+   - Recherches parallèles asynchrones pour accélérer les résultats
+   - Mise en cache des résultats pour les futures recherches
+   - Notations et scores de confiance pour chaque résultat
+   - Filtrage des faux positifs par apprentissage machine
+   - Intégration de bases de données OSINT existantes
+   - Export en différents formats (PDF, JSON, CSV, Excel)
+   - Graphes de relation entre les comptes trouvés
+   - Analyse de liens d'amis/familles
+
+═══════════════════════════════════════════════════════════════════════════════
+RESSOURCES UTILES:
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 Documentation:
+   - PyQt6: https://doc.qt.io/qt-6/
+   - Requests: https://requests.readthedocs.io/
+   - Selenium: https://selenium-python.readthedocs.io/
+   - BeautifulSoup: https://www.crummy.com/software/BeautifulSoup/
+
+🛠️  Outils OSINT référencés:
+   - Shodan: https://www.shodan.io/
+   - Censys: https://censys.io/
+   - Maltego: https://www.maltego.com/
+   - SpiderFoot: https://www.spiderfoot.net/
+   - Recon-ng: https://github.com/lanmaster53/recon-ng
+   - theHarvester: https://github.com/laramies/theHarvester
+   - Sherlock: https://github.com/sherlock-project/sherlock
+
+💾 APIs Publiques:
+   - Google Custom Search API
+   - GitHub API (gratuit, sans clé)
+   - Twitter API v2
+   - Reverse Phone Lookup APIs
+   - WHOIS publiques
+   - IP Geolocation APIs (MaxMind, IP-API)
+
+═══════════════════════════════════════════════════════════════════════════════
+PROCHAINES ÉTAPES:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Installer Python 3.10+ sur votre PC
+2. Créer un projet PyQt6 de base
+3. Implémenter l'interface du lobby
+4. Construire le formulaire de recherche
+5. Intégrer une par une les différentes sources de données
+6. Tester chaque module individuellement
+7. Créer un système d'export de résultats
+8. Ajouter des fonctionnalités avancées (graphes, filtrage, etc.)
+9. Publier le projet sur GitHub avec une licence appropriée
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Bon développement! 🚀
+═══════════════════════════════════════════════════════════════════════════════
